@@ -1,0 +1,117 @@
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* 1 unit = 0.25rem */
+:root {
+  --font: "Barlow", "Helvetica Neue", Arial, sans-serif;
+  --display: "Barlow Condensed", "Arial Narrow", Impact, sans-serif;
+  --accent-color: #f26a21;
+  --base--spacing: 0.25rem;
+  --bg: #0b0c0f;
+  --border--color: #272b33;
+  --card--bg: rgba(255, 255, 255, 2%);
+}
+
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: #ffffff;
+}
+
+h1 {
+  font-family: var(--display);
+}
+
+header {
+  padding: calc(var(--base--spacing) * 2) calc(var(--base--spacing) * 6);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+header button {
+  background: var(--accent-color);
+  border: none;
+  padding: 0.75rem 1.25rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--bg);
+  clip-path: polygon(0 0,
+      calc(100% - 10px) 0,
+      100% 10px,
+      100% 100%,
+      10px 100%,
+      0 calc(100% - 10px));
+}
+
+.header__spacer {
+  margin: 0 1.5rem;
+  border-bottom: solid 1px var(--border--color);
+  position: relative;
+  margin-top: 0.8rem;
+}
+
+.header__spacer::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 6rem;
+  height: 0.40rem;
+  background: var(--accent-color);
+}
+
+.backlog__stats__container {
+  margin: calc(var(--base--spacing)* 6) 0;
+  padding: 0 1.5rem;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: calc(var(--base--spacing)*6);
+}
+
+.backlog__stat__card {
+  border: solid 1px var(--border--color);
+  border-left: solid 4px var(--accent-color);
+  height: calc(var(--base--spacing) * 24);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 calc(var(--base--spacing) * 3);
+  background: var(--card--bg);
+}
+
+.backlog__stat__card .backlog__stat__count {
+  font-size: calc(var(--base--spacing)*10);
+  font-weight: 600;
+}
+
+.backlog__stat__card .backlog__stat__text {
+  font-size: calc(var(--base--spacing)*4);
+  font-weight: 200;
+}
+
+.backlog__stat__card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 1rem;
+  height: 100%;
+}
+
+/* sm */
+@media (min-width: 640px) {}
+
+/* md */
+@media (min-width: 768px) {}
+
+/* lg */
+@media (min-width: 1024px) {}
+
+/* xl */
+@media (min-width: 1280px) {}
